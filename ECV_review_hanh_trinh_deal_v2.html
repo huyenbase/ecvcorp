@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECV Corp — Đối chiếu hành trình deal với playbook Enterprise B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9E9E3; --paper-2:#F4F4EF; --paper-3:#DFDFD7;
+  --ink:#17191A; --ink-2:#54595B; --ink-3:#83898B;
+  --rule:rgba(23,25,26,.15); --rule-2:rgba(23,25,26,.32);
+  --oxide:#A83214; --oxide-soft:rgba(168,50,20,.10);
+  --patina:#2C665D; --patina-soft:rgba(44,102,93,.10);
+  --ochre:#8E6A18; --ochre-soft:rgba(142,106,24,.13);
+  --shadow:0 1px 0 rgba(23,25,26,.08);
+}
+[data-theme="dark"]{
+  --paper:#15171A; --paper-2:#1D2126; --paper-3:#101215;
+  --ink:#E8E8E1; --ink-2:#A2A8AA; --ink-3:#767C7E;
+  --rule:rgba(232,232,225,.16); --rule-2:rgba(232,232,225,.34);
+  --oxide:#E4633B; --oxide-soft:rgba(228,99,59,.14);
+  --patina:#5FB9A4; --patina-soft:rgba(95,185,164,.14);
+  --ochre:#D9AE55; --ochre-soft:rgba(217,174,85,.14);
+  --shadow:0 1px 0 rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:400;
+  font-size:16px;line-height:1.62;letter-spacing:.002em;
+  transition:background .35s ease,color .35s ease;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4,.dsp{font-family:"Archivo",sans-serif}
+
+/* header */
+header{padding:52px 0 0;border-bottom:1px solid var(--rule)}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+h1{font-weight:800;font-size:clamp(32px,5.2vw,58px);line-height:1.03;letter-spacing:-.028em;margin:14px 0 0;max-width:18ch}
+h1 em{font-style:normal;color:var(--oxide)}
+.subthesis{font-family:"Archivo",sans-serif;font-weight:600;font-size:clamp(16px,2vw,20px);line-height:1.36;letter-spacing:-.012em;color:var(--oxide);margin:18px 0 0;max-width:52ch;padding-left:16px;border-left:3px solid var(--oxide)}
+.standfirst{margin:20px 0 0;max-width:64ch;font-size:17.5px;color:var(--ink-2);font-weight:300}
+.metastrip{display:flex;flex-wrap:wrap;margin:34px 0 0;border-top:1px solid var(--rule)}
+.metastrip div{flex:1 1 148px;padding:14px 18px 16px;border-right:1px solid var(--rule)}
+.metastrip div:last-child{border-right:0}
+.metastrip .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.metastrip .v{font-weight:700;font-size:25px;letter-spacing:-.02em;margin-top:3px}
+.metastrip .v.bad{color:var(--oxide)}
+.tgl{border:1px solid var(--rule-2);background:transparent;color:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:8px 13px;border-radius:1px;cursor:pointer;transition:color .2s,border-color .2s;flex:0 0 auto}
+.tgl:hover{color:var(--ink);border-color:var(--ink)}
+.tgl:focus-visible,button:focus-visible{outline:2px solid var(--patina);outline-offset:3px}
+
+/* signature axis */
+.axis-block{padding:44px 0 40px;border-bottom:1px solid var(--rule)}
+.axis-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.axis-title{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.d-pos{background:var(--patina)}.d-neu{background:var(--ink-3)}.d-neg{background:var(--oxide)}
+.axis-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.axis-inner{min-width:820px;position:relative}
+.axis{position:relative;height:190px;margin:0 4px}
+.rail{position:absolute;left:0;right:0;top:104px;height:1px;background:var(--rule-2)}
+.silence{position:absolute;top:88px;height:33px;background:repeating-linear-gradient(-45deg,var(--oxide-soft) 0 6px,transparent 6px 12px);border-left:1px solid var(--oxide);border-right:2px solid var(--oxide)}
+.tp{position:absolute;top:0;bottom:0;width:0}
+.tp .stem{position:absolute;top:76px;height:28px;width:1px;background:var(--rule-2);left:0}
+.tp .mk{position:absolute;top:99px;left:-5.5px;width:11px;height:11px;border-radius:50%;border:2px solid var(--paper)}
+.tp .lbl{position:absolute;top:30px;left:0;transform:translateX(-50%);text-align:center;width:110px}
+.tp .lbl .n{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;color:var(--ink-3)}
+.tp .lbl .dt{font-weight:700;font-size:14px;letter-spacing:-.01em;margin-top:1px;font-family:"Archivo",sans-serif}
+.tp .lbl .ph{font-size:11.5px;color:var(--ink-2);line-height:1.3;margin-top:2px}
+.tp.first .lbl{transform:translateX(-8px);text-align:left}
+.gap{position:absolute;top:126px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--ink-3)}
+.gap.wide{color:var(--oxide);font-weight:600;font-size:12.5px}
+.axis-note{margin-top:12px;font-size:13.5px;color:var(--ink-2);max-width:76ch}
+.axis-note b{color:var(--oxide);font-weight:600}
+
+/* tabs */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);overflow-x:auto}
+nav.tabs .wrap{display:flex;padding:0 28px}
+nav.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:17px 20px 15px;cursor:pointer;color:var(--ink-3);white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;transition:color .2s,border-color .2s}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--oxide)}
+nav.tabs button .num{color:var(--ink-3);margin-right:8px}
+nav.tabs button[aria-selected="true"] .num{color:var(--oxide)}
+
+section.panel{padding:48px 0 78px;display:none;animation:fade .3s ease}
+section.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+h2{font-weight:700;font-size:clamp(24px,3.2vw,33px);letter-spacing:-.022em;line-height:1.12;margin:0 0 8px;max-width:26ch}
+.lede{font-size:17px;color:var(--ink-2);font-weight:300;max-width:66ch;margin:0 0 34px}
+h3{font-weight:700;font-size:19px;letter-spacing:-.012em;margin:40px 0 10px}
+p{max-width:74ch;margin:0 0 14px}
+strong{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;padding:22px 24px 24px;box-shadow:var(--shadow)}
+.card .tag{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:8px}
+.card h4{font-weight:700;font-size:16.5px;letter-spacing:-.01em;margin:0 0 8px}
+.card p{font-size:14.5px;margin-bottom:10px;color:var(--ink-2)}
+.card p strong{color:var(--ink)}
+.card p:last-child{margin-bottom:0}
+
+table{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:500;padding-bottom:8px}
+td.num{font-family:"Archivo",sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+td.num.bad{color:var(--oxide)}
+td.k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;white-space:nowrap;color:var(--ink)}
+
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:1px;white-space:nowrap}
+.pill.no{background:var(--oxide-soft);color:var(--oxide)}
+.pill.part{background:var(--ochre-soft);color:var(--ochre)}
+.pill.yes{background:var(--patina-soft);color:var(--patina)}
+
+.pull{border-left:3px solid var(--oxide);padding:4px 0 4px 22px;margin:28px 0;font-family:"Archivo",sans-serif;font-weight:600;font-size:20.5px;line-height:1.34;letter-spacing:-.015em;max-width:54ch}
+.pull.good{border-left-color:var(--patina)}
+.quote{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--ochre);padding:16px 20px;margin:20px 0;border-radius:2px;max-width:78ch}
+.quote .src{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);margin-bottom:6px}
+.quote p{font-size:14.5px;margin:0;color:var(--ink-2);font-style:italic}
+.correction{background:var(--oxide-soft);border:1px solid var(--oxide);padding:18px 22px;margin:24px 0;border-radius:2px;max-width:78ch}
+.correction .src{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--oxide);margin-bottom:8px}
+.correction p{font-size:14.8px;margin:0 0 10px;color:var(--ink)}
+.correction p:last-child{margin:0}
+
+/* B-phase gate diagram */
+.gates{margin:8px 0 4px}
+.gscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grow{display:flex;min-width:760px;align-items:stretch;gap:0}
+.gph{flex:1;border:1px solid var(--rule-2);border-right:0;padding:16px 18px 18px;background:var(--paper-2)}
+.gph:last-of-type{border-right:1px solid var(--rule-2)}
+.gph.done{background:var(--patina-soft);border-color:var(--patina)}
+.gph.here{background:var(--ochre-soft);border-color:var(--ochre);border-width:2px}
+.gph.burning{background:var(--oxide-soft);border-color:var(--oxide);border-style:dashed}
+.gph .code{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--ink-3)}
+.gph .nm{font-family:"Archivo",sans-serif;font-weight:700;font-size:16px;letter-spacing:-.012em;margin:4px 0 8px}
+.gph ul{margin:0;padding-left:15px}
+.gph li{font-size:12.8px;color:var(--ink-2);margin-bottom:5px;line-height:1.44}
+.gph .st{margin-top:11px;display:block}
+.gatebar{display:flex;min-width:760px;margin-top:10px}
+.gatebar div{flex:1;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);padding-top:4px}
+.gatebar div.broken{color:var(--oxide);font-weight:600}
+.leap{min-width:760px;margin-top:16px;position:relative;height:46px}
+.leap .bar{position:absolute;left:37.5%;right:0;top:14px;height:18px;border:1px dashed var(--oxide);border-radius:1px;background:var(--oxide-soft)}
+.leap .txt{position:absolute;left:39%;top:15px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--oxide);font-weight:600}
+
+/* gaps list */
+.gaps{list-style:none;padding:0;margin:0;counter-reset:g}
+.gaps li{counter-increment:g;display:grid;grid-template-columns:56px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.gaps li:first-child{border-top:1px solid var(--rule)}
+.gaps li::before{content:"0" counter(g);font-family:"Archivo",sans-serif;font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--rule-2);line-height:1;padding-top:2px}
+.gaps h4{font-weight:700;font-size:18px;letter-spacing:-.014em;margin:0 0 7px}
+.gaps p{font-size:14.8px;color:var(--ink-2);margin-bottom:8px}
+.sev{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:1px;margin-left:10px;vertical-align:3px}
+.sev.hi{background:var(--oxide-soft);color:var(--oxide)}
+.sev.md{background:var(--ochre-soft);color:var(--ochre)}
+.sev.new{background:var(--patina-soft);color:var(--patina)}
+
+/* plan */
+.week{display:grid;grid-template-columns:132px 1fr;gap:26px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.week:first-of-type{border-top:1px solid var(--rule)}
+.week .wk{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--oxide)}
+.week .wk small{display:block;color:var(--ink-3);letter-spacing:.1em;margin-top:5px;font-size:10px}
+.week h4{font-weight:700;font-size:19.5px;letter-spacing:-.016em;margin:0 0 10px}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{position:relative;padding:0 0 0 22px;margin-bottom:10px;font-size:15px;color:var(--ink-2);max-width:72ch}
+.todo li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:1px;background:var(--rule-2)}
+.todo li strong{color:var(--ink)}
+.deliv{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--patina-soft);color:var(--patina);padding:2px 8px;border-radius:1px;margin-right:8px;vertical-align:1px}
+.stop{border:1px solid var(--oxide);border-radius:2px;padding:22px 24px;margin:34px 0 0;background:var(--oxide-soft)}
+.stop .tag{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--oxide);display:block;margin-bottom:8px}
+.stop p{font-size:15px;margin:0;color:var(--ink)}
+
+/* questions */
+.qs{list-style:none;padding:0;margin:0;counter-reset:q}
+.qs li{counter-increment:q;padding:22px 0;border-bottom:1px solid var(--rule)}
+.qs li:first-child{border-top:1px solid var(--rule)}
+.qs .q{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;letter-spacing:-.014em;margin:0 0 7px}
+.qs .q::before{content:"Q" counter(q) " ";font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--oxide);vertical-align:3px;margin-right:9px}
+.qs p{font-size:14.8px;color:var(--ink-2);margin:0}
+
+footer{border-top:1px solid var(--rule);padding:26px 0 46px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:720px){
+  .wrap{padding:0 20px}
+  nav.tabs .wrap{padding:0 20px}
+  header{padding-top:34px}
+  .metastrip div{flex:1 1 50%;border-bottom:1px solid var(--rule)}
+  .week{grid-template-columns:1fr;gap:12px}
+  .gaps li{grid-template-columns:38px 1fr;gap:14px}
+  .gaps li::before{font-size:22px}
+  .pull{font-size:18px}
+  table{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="topbar">
+    <div class="eyebrow">Review hành trình deal · Base.vn × ECV Corp · 18.04 – 08.08.2026 · bản 02</div>
+    <button class="tgl" id="tgl" aria-label="Đổi giao diện sáng tối">Sáng · Tối</button>
+  </div>
+  <h1>Deal này không thiếu bằng chứng. Nó thiếu <em>một quyết định</em>.</h1>
+  <p class="subthesis">Và quyết định đó chưa có vì deal đang chạy công việc của B3 trước khi mở được cổng B2.</p>
+  <p class="standfirst">Đối chiếu với playbook Enterprise B2B nội bộ, kết luận trên vẫn đứng — nhưng chưa đủ nặng: bốn tháng qua Base đang đốt nguồn lực giai đoạn tác chiến cho một trận chưa qua cổng chuẩn bị. Bản này gồm cả một chỗ tôi đã nói sai.</p>
+  <div class="metastrip">
+    <div><div class="k">Độ dài deal</div><div class="v">112 ngày</div></div>
+    <div><div class="k">Buổi có EB trọn vẹn</div><div class="v bad">1 / 5</div></div>
+    <div><div class="k">Ngày không tiếp cận EB</div><div class="v bad">112 · ngưỡng 14</div></div>
+    <div><div class="k">MEDDPICC đạt</div><div class="v bad">0 / 8</div></div>
+    <div><div class="k">Cổng B2 đã mở</div><div class="v bad">Chưa</div></div>
+  </div>
+</header>
+
+<div class="axis-block">
+  <div class="axis-head">
+    <div class="axis-title">Trục nhịp deal — vẽ đúng tỉ lệ theo số ngày thật</div>
+    <div class="legend">
+      <span><i class="dot d-pos"></i> Tích cực</span>
+      <span><i class="dot d-neu"></i> Trung lập</span>
+      <span><i class="dot d-neg"></i> Tiêu cực</span>
+    </div>
+  </div>
+  <div class="axis-scroll"><div class="axis-inner">
+    <div class="axis">
+      <div class="rail"></div>
+      <div class="silence" style="left:62.5%;right:0"></div>
+      <div class="tp first" style="left:0%"><div class="lbl"><div class="n">TP 01</div><div class="dt">18.04</div><div class="ph">Tiếp cận · EB có mặt</div></div><div class="stem"></div><div class="mk" style="background:var(--patina);left:0"></div></div>
+      <div class="tp" style="left:6.25%"><div class="lbl"><div class="n">TP 02</div><div class="dt">25.04</div><div class="ph">Showcase</div></div><div class="stem"></div><div class="mk" style="background:var(--ink-3)"></div></div>
+      <div class="tp" style="left:25%"><div class="lbl"><div class="n">TP 03</div><div class="dt">16.05</div><div class="ph">Khảo sát</div></div><div class="stem"></div><div class="mk" style="background:var(--ink-3)"></div></div>
+      <div class="tp" style="left:43.75%"><div class="lbl"><div class="n">TP 04</div><div class="dt">06.06</div><div class="ph">Showcase · PTGĐ chủ trì</div></div><div class="stem"></div><div class="mk" style="background:var(--patina)"></div></div>
+      <div class="tp" style="left:62.5%"><div class="lbl"><div class="n">TP 05</div><div class="dt">27.06</div><div class="ph">Trình đề án · EB vắng</div></div><div class="stem"></div><div class="mk" style="background:var(--oxide)"></div></div>
+      <div class="gap" style="left:0;width:7%">7 ngày</div>
+      <div class="gap" style="left:6.25%;width:18.75%">21 ngày</div>
+      <div class="gap" style="left:25%;width:18.75%">21 ngày</div>
+      <div class="gap" style="left:43.75%;width:18.75%">21 ngày</div>
+      <div class="gap wide" style="left:62.5%;width:37.5%">42 ngày im lặng — buổi 06 chưa có ngày</div>
+    </div>
+  </div></div>
+  <p class="axis-note">Điểm đầu tiên bên trái là buổi duy nhất Economic Buyer có mặt trọn vẹn — và về bản chất, đó đã là một cuộc gặp EB. Bốn buổi còn lại diễn ra với những người không sở hữu quyết định kinh tế. <b>Base đã đứng trước bức tường với cửa mở sẵn, và không bước qua.</b></p>
+</div>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Các phần phân tích">
+  <div class="wrap">
+    <button role="tab" aria-selected="true"  data-p="p1"><span class="num">01</span>Chẩn đoán</button>
+    <button role="tab" aria-selected="false" data-p="p2"><span class="num">02</span>Đối chiếu cổng</button>
+    <button role="tab" aria-selected="false" data-p="p3"><span class="num">03</span>Phản biện</button>
+    <button role="tab" aria-selected="false" data-p="p4"><span class="num">04</span>Bảy lỗ hổng</button>
+    <button role="tab" aria-selected="false" data-p="p5"><span class="num">05</span>Kế hoạch 4 tuần</button>
+    <button role="tab" aria-selected="false" data-p="p6"><span class="num">06</span>Câu hỏi mở</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- 01 -->
+<section class="panel on" id="p1" role="tabpanel">
+  <h2>Dữ liệu đang nói gì mà Dashboard không nói</h2>
+  <p class="lede">Dashboard trong file hiện hiển thị 0 touchpoint và ngày bắt đầu 00/01/1900 — công thức chưa ăn được dữ liệu. Toàn bộ số dưới đây tính tay lại từ sheet Hành trình.</p>
+
+  <table>
+    <thead><tr><th>Chỉ số</th><th>Thực tế</th><th>Đọc ra điều gì</th></tr></thead>
+    <tbody>
+      <tr><td>Độ dài deal (18.04 → 08.08)</td><td class="num">112 ngày</td><td>Vượt xa ngưỡng mà một deal enterprise còn giữ được động lượng tự nhiên.</td></tr>
+      <tr><td>Số touchpoint</td><td class="num">5</td><td>Trung bình 22 ngày/buổi — quá thưa để giữ mức ưu tiên trong đầu ban lãnh đạo.</td></tr>
+      <tr><td>Giai đoạn Báo giá / Đàm phán / Chốt HĐ</td><td class="num bad">0 / 0 / 0</td><td>Chưa có gì để phê duyệt, nên chưa có gì để từ chối.</td></tr>
+      <tr><td>Loại hoạt động</td><td class="num">5 Meeting</td><td>Không call, không follow-up, không gửi tài liệu nào được ghi giữa các buổi.</td></tr>
+      <tr><td>Chuỗi kết quả buổi</td><td class="num bad">+ · 0 · 0 · + · −</td><td>Đỉnh rơi đúng vào buổi có giá trị cao nhất.</td></tr>
+      <tr><td>Stakeholder đã lập bản đồ</td><td class="num bad">1 / ≥6</td><td>Dòng duy nhất trong sheet là dòng ví dụ mẫu.</td></tr>
+      <tr><td>Số ngày không tiếp cận EB</td><td class="num bad">112</td><td>Ngưỡng cờ đỏ trong playbook là 14 ngày. Cờ này chưa có trong sheet.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ba tín hiệu quan trọng nhất</h3>
+  <div class="cols">
+    <div class="card"><span class="tag">Tín hiệu A · Nhịp</span>
+      <h4>Delay không phải sự cố, delay là câu trả lời</h4>
+      <p>Ba lần liên tiếp trễ 15 – 20 – 21 ngày với cùng một lý do ghi trong file: <em>“thời gian hẹn các buổi làm việc kéo dài”</em>. Khi một nguyên nhân lặp ba lần, nó không còn là rủi ro lịch.</p>
+      <p><strong>Delay là biến phụ thuộc, không phải biến độc lập.</strong> Nhắc lịch sẽ không đổi được gì.</p>
+    </div>
+    <div class="card"><span class="tag">Tín hiệu B · Người quyết</span>
+      <h4>Buổi 18.04 thực chất đã là một cuộc gặp EB</h4>
+      <p>Anh Tuân có mặt, tự đặt mục tiêu số hoá, tự nêu 5 bài toán cốt lõi, cam kết trước toàn bộ phòng ban. Nguyên liệu đã có sẵn.</p>
+      <p><strong>Nhưng buổi đó không được chuyển hoá thành gì cả:</strong> không chốt ưu tiên, không chốt ngân sách khung, không chốt mốc thời gian, không chốt các bước phê duyệt còn lại.</p>
+    </div>
+    <div class="card"><span class="tag">Tín hiệu C · Bản đồ người</span>
+      <h4>Chưa có ai ở ECV mà Base thắng thì họ thắng</h4>
+      <p>Sáu người đã lộ diện qua sheet Hành trình, nhưng không ai trong số đó có một KPI cá nhân được cải thiện nhờ đề án này — ít nhất là chưa ai được hỏi.</p>
+      <p><strong>Đó, chứ không phải delay, mới là nguyên nhân gốc của 42 ngày im lặng.</strong></p>
+    </div>
+  </div>
+
+  <div class="quote"><span class="src">Bất nhất trong dữ liệu · cần sửa</span>
+    <p>Red flag duy nhất ghi ngày phát hiện 20/04/2026 nhưng gắn với touchpoint 3 (16/05). Một trong hai trường đang sai — và vì đây là red flag mức Cao duy nhất đang mở, việc gắn sai dòng khiến nó bị trôi khỏi tầm nhìn khi review.</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="panel" id="p2" role="tabpanel">
+  <h2>Đối chiếu với playbook: deal đang đứng ở đâu</h2>
+  <p class="lede">Playbook chia một trận Enterprise thành bốn B-phase, mỗi phase có cổng ra là những sự kiện kiểm chứng được từ phía khách hàng. Đặt hành trình ECV lên khung đó thì bức tranh rõ hơn nhiều so với cách đọc theo dòng thời gian.</p>
+
+  <div class="gates">
+    <div class="gscroll">
+      <div class="grow">
+        <div class="gph done">
+          <div class="code">B0</div><div class="nm">Qualify</div>
+          <ul><li>TCV ước tính · ICP fit</li><li>Đối thủ sơ bộ · rủi ro đỏ</li></ul>
+          <span class="st pill yes">Coi như đã qua</span>
+        </div>
+        <div class="gph here">
+          <div class="code">B1</div><div class="nm">Chuẩn bị / Định hình</div>
+          <ul><li>Win definition ≤3 dòng</li><li>Power Map</li><li>POR v1</li><li>Lịch EB meeting đã chốt</li></ul>
+          <span class="st pill part">Deal thực sự đang ở đây</span>
+        </div>
+        <div class="gph burning">
+          <div class="code">B2</div><div class="nm">Quyết tâm / Commit</div>
+          <ul><li>EB Alignment — biên bản 1 trang</li><li>KPI POC khoá</li><li>ROI model · guardrail giá</li><li>Reference list</li></ul>
+          <span class="st pill no">Cổng chưa mở</span>
+        </div>
+        <div class="gph burning">
+          <div class="code">B3</div><div class="nm">Tác chiến &amp; Kết sổ</div>
+          <ul><li>Showcase theo KPI · Biên bản Đáp ứng</li><li>Reference call</li><li>Pháp lý · thương mại · ký</li></ul>
+          <span class="st pill no">Đang chạy trước hạn</span>
+        </div>
+      </div>
+      <div class="gatebar">
+        <div>gate ✓</div><div class="broken">gate ✗ chưa đạt</div><div class="broken">gate ✗ bị nhảy qua</div><div>&nbsp;</div>
+      </div>
+      <div class="leap">
+        <div class="bar"></div>
+        <div class="txt">4 tháng nguồn lực B3 đang được đốt trước cổng B2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote"><span class="src">Playbook · Phụ lục Battle Card · quan điểm vận hành</span>
+    <p>Nếu chưa có EB Alignment bằng văn bản hoặc email, tuyệt đối không cho lên B3 — dễ đốt nguồn lực và thời gian.</p>
+  </div>
+  <div class="quote"><span class="src">Playbook · Chương 02 §1.3</span>
+    <p>…nếu chúng ta ở bước 03 là EB Meeting, nhưng chưa gặp EB, chỉ gặp hội đồng Managers mà đã vội vã showcase, tới lúc gặp EB thì mới biết là EB không có budget hoặc không có priority, thì tức là chúng ta đã tốn rất nhiều công sức mà không thành công.</p>
+  </div>
+
+  <p>Điều này đổi cách trình bày nội bộ. “Deal đang chậm, cần thêm thời gian” là một câu chuyện. <strong>“Deal đang bị đặt sai B-phase, mọi nguồn lực B3 đang bị đốt trước cổng B2”</strong> là một câu chuyện khác — và câu thứ hai mới là câu khiến team ra được quyết định.</p>
+
+  <h3>Bảng chấm MEDDPICC — trạng thái hiện tại</h3>
+  <table>
+    <thead><tr><th style="width:150px">Yếu tố</th><th style="width:110px">Trạng thái</th><th>Bằng chứng / khoảng trống</th></tr></thead>
+    <tbody>
+      <tr><td class="k">M — Metrics</td><td><span class="pill no">Trống</span></td><td>Không có chỉ số as-is/to-be nào được lượng hoá. Không có TCO baseline. Không có bảng phân tích chi phí đầu tư.</td></tr>
+      <tr><td class="k">E — Economic Buyer</td><td><span class="pill no">Mất dấu</span></td><td>Đã lộ diện từ buổi 1 và đã tự nêu mục tiêu — nhưng chưa có alignment nào, và vắng đúng buổi trình đề án.</td></tr>
+      <tr><td class="k">D — Decision Criteria</td><td><span class="pill no">Đối phương kiểm soát</span></td><td>Tiêu chí do từng phòng ban ECV tự viết: mỗi phòng một quy trình, mỗi phòng một dashboard, kế toán đòi tích hợp phần mềm kế toán.</td></tr>
+      <tr><td class="k">D — Decision Process</td><td><span class="pill no">Chưa biết</span></td><td>Chưa rõ ai ký, có HĐQT hay công ty mẹ phía trên không, ngưỡng phê duyệt là bao nhiêu.</td></tr>
+      <tr><td class="k">P — Paper Process</td><td><span class="pill no">Chưa chạm</span></td><td>Chưa báo giá, chưa mẫu hợp đồng, chưa có pháp chế hay mua sắm trong bàn.</td></tr>
+      <tr><td class="k">I — Identify Pain</td><td><span class="pill part">Có, chưa lượng hoá</span></td><td>5 bài toán cốt lõi anh Tuân nêu buổi 1 là tài sản tốt nhất của deal. Nhưng chưa có một con số nào gắn vào chúng.</td></tr>
+      <tr><td class="k">C — Champion</td><td><span class="pill no">Chưa có</span></td><td>Ms Thủy là ứng viên duy nhất và chưa được test. Rủi ro bà thuộc nhóm ANI — có chức danh, không có ảnh hưởng.</td></tr>
+      <tr><td class="k">C — Competition</td><td><span class="pill part">Nhận diện sai</span></td><td>Không có đối thủ Active, nhưng có Incumbent mạnh: chính status quo. Xem mục đính chính ở tab Phản biện.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:18px"><strong>0 đạt · 2 một phần · 6 trống.</strong> Theo đúng tiêu chuẩn exit criteria của playbook, ECV chưa đủ điều kiện đứng trong forecast chốt của quý. Nếu nó đang nằm trong đó, nó đang làm sai lệch forecast của cả team.</p>
+</section>
+
+<!-- 03 -->
+<section class="panel" id="p3" role="tabpanel">
+  <h2>Phản biện giả định trung tâm</h2>
+  <p class="lede">Toàn bộ hành trình 5 buổi và danh sách cam kết đang nợ — tuyên bố đáp ứng, 4 dashboard, buổi chấm công/lương — đều chạy trên một giả định ngầm.</p>
+
+  <div class="pull">“Deal chưa chốt vì khách chưa tin Base làm được. Cứ chứng minh thêm là sẽ chốt.”</div>
+
+  <h3>Kẻ thù không phải đối thủ, mà là “không quyết”</h3>
+  <p>Nghiên cứu của Dixon &amp; McKenna (<em>The JOLT Effect</em>, 2,5 triệu cuộc hội thoại bán hàng) cho thấy 40–60% deal mất vào tay customer indecision. Trong số deal mất vì “no decision”, 44% do khách thích giữ nguyên hiện trạng — còn 56%, tức đa số, là do sợ rủi ro và sợ chọn sai.</p>
+
+  <div class="correction">
+    <span class="src">Đính chính bản 01</span>
+    <p>Bản đầu tôi viết: <em>“bạn không hề bị so sánh với vendor nào… vậy thứ đang chặn bạn không phải là đối thủ.”</em> Câu đó sai.</p>
+    <p>Playbook định nghĩa Incumbent rộng hơn: đối thủ đương nhiệm là bên đang chạy thật trong tổ chức <strong>hoặc là mặc định nội bộ — status quo — mà các quy trình hiện tại đang dựa vào</strong>. Theo định nghĩa đó, ECV <strong>có</strong> Incumbent: Excel, giấy tờ, quy trình thủ công. Bảng xác suất thắng trong playbook gán cho Incumbent mức ảnh hưởng −20% đến −35% P(Win), kèm điều kiện cổng trước B3: EB alignment + kế hoạch chuyển đổi + risk reversal rõ ràng. Base hiện không có điều kiện nào trong ba.</p>
+    <p>Ghi chú buổi 2 của bạn — <em>“các bộ phận có rất nhiều việc cần phải làm”</em> — chính là switching cost của Incumbent đang lên tiếng.</p>
+  </div>
+
+  <h3>Chiến lược “chứng minh lại giá trị” đã được đo là phản tác dụng</h3>
+  <p>Dixon &amp; McKenna gọi đó là <em>relitigating the status quo</em> và ghi nhận nó có tác động tiêu cực trong 84% trường hợp.</p>
+  <div class="quote"><span class="src">Trích chính file của bạn · TP 05 · 27.06</span>
+    <p>Trong buổi trao đổi anh Tuân có việc đột xuất nên chỉ tập trung showcase lại giải pháp Software và Data Service.</p>
+  </div>
+  <p>Showcase lại lần thứ ba, cho những người đã xem hai lần rồi. Đây chính xác là relitigation.</p>
+
+  <h3>Bài toán là đồng thuận, không phải năng lực</h3>
+  <p>Forrester (2024) ghi nhận 86% giao dịch B2B bị đình trệ ít nhất một lần. Gartner (2025): 74% nhóm mua trải qua xung đột nội bộ không lành mạnh — và khi đạt được đồng thuận, họ đánh giá quyết định là chất lượng cao với xác suất gấp 2,5 lần. Gartner cũng cho thấy người mua chỉ dành khoảng 17% thời gian mua hàng để gặp nhà cung cấp.</p>
+  <div class="pull good">Toàn bộ 5 touchpoint của Base đều là loại hoạt động “Meeting”. Bạn đang tối ưu 17% và bỏ trắng 83%.</div>
+
+  <h3>Rủi ro chưa được nêu ở bản 01: đối thủ đến muộn</h3>
+  <p>Chương Procurement của playbook cảnh báo rằng khi mua sắm vào cuộc, ở hầu hết tổ chức lớn họ <strong>bắt buộc phải có 2–3 báo giá</strong>, và một đối thủ sắc sảo nhận cuộc gọi đó sẽ hiểu ngay là mình đến muộn — rồi tìm cách trì hoãn deal để chạy quy trình rút gọn của riêng họ, tiếp cận thẳng EB, gieo nghi ngờ, và giảm giá mạnh để cướp deal.</p>
+  <p>Bốn tháng khảo sát miễn phí của Base đã dựng sẵn business case cho ECV. <strong>Một đối thủ Passive chỉ cần vào sau và cắt giá là hưởng trọn thành quả đó.</strong> Đây là chi phí thật của việc để deal kéo dài mà không khoá cổng.</p>
+
+  <h3>Món nợ chưa trả từ buổi đầu tiên</h3>
+  <p>Ghi chú buổi 1: khách hỏi <em>“cần tham khảo mô hình các đơn vị xây lắp khác đã số hoá như thế nào?????”</em> — năm dấu hỏi. Sau 112 ngày nó không xuất hiện lại trong bất kỳ touchpoint nào. Trong playbook, đây là mục <strong>Reference call cùng ngành</strong> — một mốc có exit criteria riêng, và là câu trả lời trực tiếp cho nhóm câu hỏi “Sure-ness” mà EB gần như luôn hỏi.</p>
+
+  <div class="pull">Làm nốt 4 dashboard rồi trình lại đề án = đổ thêm nhiên liệu vào một cỗ máy không có tài xế. Nó sẽ tạo ra buổi thứ 6 giống hệt buổi thứ 5.</div>
+</section>
+
+<!-- 04 -->
+<section class="panel" id="p4" role="tabpanel">
+  <h2>Bảy lỗ hổng cấu trúc</h2>
+  <p class="lede">Năm lỗ hổng từ bản 01, cộng hai lỗ hổng mà việc đối chiếu với playbook làm lộ ra. Xếp theo mức độ chặn deal.</p>
+
+  <ul class="gaps">
+    <li><div>
+      <h4>Không có EB Alignment <span class="sev hi">Chặn deal</span></h4>
+      <p>Anh Tuân phát động ở buổi 1 rồi vắng buổi quan trọng nhất. Ms Thủy chủ trì buổi 4, và đó là buổi <strong>duy nhất sau buổi 1</strong> được đánh giá Tích cực.</p>
+      <p>Cờ đỏ chính thức trong playbook: <em>“Chỉ làm việc với Champion/IT; không tiếp cận EB quá 14 ngày.”</em> Base đang ở ngày thứ 112. Cờ này chưa có dòng nào trong sheet Điểm bất thường — trong khi nó nghiêm trọng hơn cờ objection kế toán đang được ghi mức Cao.</p>
+    </div></li>
+
+    <li><div>
+      <h4>Chưa có Champion, và bài test cũ quá dễ <span class="sev hi">Chặn deal</span></h4>
+      <p>Playbook đưa bốn tiêu chí bắt buộc — thiếu một là không phải Champion: có nỗi đau họ trực tiếp chịu trách nhiệm, có ảnh hưởng tổ chức thật, tiếp cận được EB, và <strong>chủ động hành động</strong>.</p>
+      <p>Bốn hành vi chủ động cần quan sát: tự giới thiệu Base với nhân vật quan trọng khác · gọi cho bạn để bàn về đối thủ · muốn kết nối bạn với reference của Base · yêu cầu gặp lãnh đạo cấp cao của Base. Ms Thủy đã làm bao nhiêu trong bốn?</p>
+      <p><strong>Bẫy cần tránh:</strong> Phó TGĐ chắc chắn có Authority, nhưng có thể thuộc nhóm ANI — có chức danh, không có ảnh hưởng thật. Ngược lại, nhóm INA (ảnh hưởng, không chức danh) như chị Vân bên Vật tư có thể là technical Champion tiềm năng và đang bị bỏ qua.</p>
+    </div></li>
+
+    <li><div>
+      <h4>Base không kiểm soát Decision Criteria <span class="sev hi">Chặn deal</span> <span class="sev new">Mới</span></h4>
+      <p>Playbook: <em>“Người kiểm soát tiêu chí kiểm chứng chính là người kiểm soát kết quả.”</em></p>
+      <p>Ở ECV, tiêu chí đang do ECV viết, từng phòng ban một. Base có 0% quyền kiểm soát tiêu chí nhưng gánh 100% chi phí chứng minh. Đó là định nghĩa của một cuộc thi mà bạn không biết luật.</p>
+      <p><strong>Đây cũng là chỗ playbook mâu thuẫn với hành động khắc phục trong sheet của bạn.</strong> Bạn ghi “Vẽ techmap tích hợp phần mềm kế toán”. Playbook nói ngược: với một tiêu chí “sai”, việc đúng là nói không kèm lý do và dẫn chứng khách hàng khác. Trước khi chọn hướng nào, phải phân loại được yêu cầu của anh C là nhu cầu vận hành thật hay là tiêu chí dựng lên để chặn — hiện file chưa trả lời câu đó, và cách xử lý cho hai trường hợp ngược nhau hoàn toàn.</p>
+    </div></li>
+
+    <li><div>
+      <h4>Chưa có con số nào trên bàn sau 112 ngày <span class="sev hi">Chặn deal</span></h4>
+      <p>Không có giá → không có gì để phê duyệt → không có deal. Đồng thời thiếu chiều ngược lại: <strong>chi phí của việc không làm gì</strong>.</p>
+      <p>ECV là xây lắp + khoáng sản, đa địa điểm. Chi phí trì trệ hoàn toàn lượng hoá được: chậm hồ sơ nghiệm thu → chậm thu tiền → ứ vốn → lãi vay; thất thoát và tồn kho vật tư; giờ máy nhàn rỗi; nhân sự làm báo cáo thủ công. Dữ liệu để dựng TCO baseline đang nằm sẵn trong file báo cáo họ đã gửi.</p>
+    </div></li>
+
+    <li><div>
+      <h4>“Tuyên bố đáp ứng” đang sai thứ tự, không sai bản chất <span class="sev md">Rủi ro cao</span> <span class="sev new">Mới</span></h4>
+      <p>Playbook gọi nó là <strong>Biên bản Đáp ứng</strong> và xếp vào B3: biên bản nghiệm thu POC theo KPI đã được EB khoá ở B2, có checkpoint Day-7 / Day-14 và pass/fail rõ ràng.</p>
+      <p>Base đang sản xuất nó ngược — viết ra để thuyết phục, trước khi có ai đồng ý “đạt” nghĩa là gì. Hệ quả: không ai bị ràng buộc bởi nó, nó không tạo đòn bẩy nào, và mỗi lần ECV thêm yêu cầu thì nó lại dài ra. <strong>Đây là nguyên nhân kỹ thuật của việc scope phình.</strong></p>
+      <p>Cách sửa: đừng bỏ nó. Lật thành bảng KPI POC có ngưỡng pass/fail để ECV ký trước, rồi mới chạy showcase để nghiệm thu vào đúng bảng đó.</p>
+    </div></li>
+
+    <li><div>
+      <h4>Veto kế toán chưa xử lý và đang lớn dần <span class="sev md">Rủi ro cao</span></h4>
+      <p>Red flag duy nhất được ghi — anh C yêu cầu phải có phần mềm kế toán mới ghi nhận số liệu, mức Cao, “đang xử lý” — nay có thêm trọng lượng: Kế toán trưởng Ms Thanh đã vào buying group từ buổi 4.</p>
+      <p>Trong nhóm mua enterprise, <strong>mỗi thành viên mang theo một quyền phủ quyết, không phải một lá phiếu</strong>. Bạn không thắng vote kế toán bằng một dashboard kế toán do Base dựng — bạn thắng bằng việc trả lời được “số liệu này đối soát với phần mềm kế toán chúng tôi đang dùng như thế nào”.</p>
+    </div></li>
+
+    <li><div>
+      <h4>Scope phình khiến quyết định to lên và dễ hoãn hơn <span class="sev md">Rủi ro cao</span></h4>
+      <p>Từ 3 dashboard → 4 dashboard → thêm chấm công &amp; tính lương → đề án văn phòng số toàn tập → kết nối Tổng công ty với công ty thành viên. Mỗi lần thêm giá trị là thêm rủi ro cảm nhận, thêm tiền, thêm cấp phê duyệt, thêm người có quyền phủ quyết.</p>
+      <p>Playbook đặt tên cho hành vi phía sau: Base đã nói “có” với mọi yêu cầu mà không đổi lấy ràng buộc nào. Nguyên tắc thương mại của playbook là <strong>chỉ nhượng bộ khi đổi lại điều kiện ràng buộc</strong> — thời hạn, phạm vi, thanh toán. Một bên luôn nói có sẽ bị đọc là bên cần deal hơn, và giá trị cảm nhận tụt theo.</p>
+    </div></li>
+  </ul>
+</section>
+
+<!-- 05 -->
+<section class="panel" id="p5" role="tabpanel">
+  <h2>Kế hoạch bốn tuần — dịch sang ngôn ngữ Battle Card</h2>
+  <p class="lede">Khung vẫn đứng như bản 01. Nhưng tên gọi và deliverable đổi cho khớp playbook — điều này quan trọng vì bạn sẽ phải bảo vệ kế hoạch trong buổi review nội bộ. Nguyên tắc xuyên suốt: <strong>quay lại mở cổng B2 trước, không chạy tiếp B3.</strong></p>
+
+  <div class="week">
+    <div class="wk">Tuần 1<small>11 – 15.08</small></div>
+    <div>
+      <h4>Dựng lại nền B1</h4>
+      <ul class="todo">
+        <li><span class="deliv">Deliverable</span><strong>Power Map</strong> theo ma trận Influence × Authority — xếp cả sáu người vào IA / INA / ANI / NINA, đánh dấu ai có quyền phủ quyết.</li>
+        <li><span class="deliv">Deliverable</span><strong>Battle Header</strong>: TCV mục tiêu, quy mô, owner, contributors phía Base.</li>
+        <li>Cuộc gọi <strong>20 phút với Ms Thủy</strong> — không slide. Ba câu: từ 27/06 nội bộ đã bàn gì? Nếu chị trình anh Tuân mà không có Base trong phòng, chị thiếu gì? Điều gì khiến ECV có thể quyết định không làm gì cả trong năm nay?</li>
+        <li>Cuộc gọi riêng với <strong>anh C + Ms Thanh</strong> — mục tiêu duy nhất là <strong>phân loại</strong>: yêu cầu tích hợp kế toán là nhu cầu vận hành thật, hay tiêu chí dựng lên để chặn.</li>
+        <li>Mở dòng red flag mới trong sheet: <strong>không tiếp cận EB quá 14 ngày</strong>. Phân loại status quo là <strong>Incumbent</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="wk">Tuần 2<small>18 – 22.08</small></div>
+    <div>
+      <h4>Đổi loại tài liệu, không tăng lượng tài liệu</h4>
+      <ul class="todo">
+        <li><span class="deliv">Deliverable</span><strong>Value Case &amp; ROI một trang</strong> theo template: Top-3 business pains · As-is / To-be · TCO baseline theo 7 nhóm chi phí (kèm nguồn bằng chứng) · tiết kiệm/năm · <strong>payback tính bằng tháng</strong> · Why now &amp; Why us ≤5 gạch.</li>
+        <li>Viết ở <strong>ngôi thứ nhất của ECV</strong>. Đây là tài liệu để Ms Thủy cầm đi họp nội bộ, không phải để Base trình bày.</li>
+        <li>Bốn nhóm câu hỏi EB luôn hỏi — Much-ness, Soon-ness, Sure-ness, Easy-ness — phải có câu trả lời sẵn cho cả bốn.</li>
+        <li><span class="deliv">Deliverable</span><strong>Reference call cùng ngành</strong>: một case xây lắp hoặc khoáng sản, ưu tiên site visit hoặc call cấp TGĐ ↔ TGĐ. Đây là món nợ từ buổi 1 và là toàn bộ phần “Sure-ness”.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="wk">Tuần 3<small>25 – 29.08</small></div>
+    <div>
+      <h4>Thu nhỏ quyết định và giành lại quyền kiểm soát tiêu chí</h4>
+      <ul class="todo">
+        <li><span class="deliv">Deliverable</span><strong>POC Plan có KPI</strong>: 1–2 phòng ban, ba tháng, ngưỡng pass/fail rõ ràng, checkpoint Day-7 và Day-14.</li>
+        <li>Lật “Tuyên bố đáp ứng” thành <strong>Biên bản Đáp ứng ký trước</strong> — ECV đồng ý “đạt” nghĩa là gì trước khi Base chạy.</li>
+        <li>Ứng viên POC ưu tiên: <strong>Vật tư – Thiết bị</strong>. Pain rõ nhất, dashboard đã dựng gần xong, và có sẵn một người hoài nghi (chị Vân) — biến người hoài nghi thành người chứng thực là đòn bẩy mạnh nhất. Ứng viên thay thế: phê duyệt / giao việc, vì anh Tuân tự nhìn thấy kết quả trong hai tuần.</li>
+        <li>Giá theo <strong>guardrail</strong>, ba mức: thu hẹp / khuyến nghị / đầy đủ. Mọi nhượng bộ phải đổi lấy ràng buộc về thời hạn, phạm vi hoặc thanh toán.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="wk">Tuần 4<small>01 – 05.09</small></div>
+    <div>
+      <h4>Buổi EB Alignment — không phải “buổi 6”</h4>
+      <ul class="todo">
+        <li>Gọi đúng tên nội bộ: đây là <strong>buổi mở cổng B2</strong>, 30–45 phút, và chỉ diễn ra nếu anh Tuân có mặt trọn buổi. Nếu ông ấy không thu xếp được, <strong>đó chính là câu trả lời</strong> — không phải một lần dời lịch nữa.</li>
+        <li>Agenda năm điểm cố định: Why change · Why now · Expected outcomes (3–5 KPI) · Investment guardrails · Ownership &amp; next steps.</li>
+        <li><span class="deliv">Đầu ra bắt buộc</span>Biên bản một trang có xác nhận. <strong>Bản proxy thực tế hơn cho doanh nghiệp Việt:</strong> một văn bản chỉ đạo nội bộ của TGĐ — thành lập tổ công tác chuyển đổi số, giao đầu mối, giao mốc thời gian. Đề nghị đúng thứ này thay vì đề nghị ECV ký biên bản với Base.</li>
+        <li><strong>Compelling event cần neo:</strong> muốn vận hành từ 01/01/2027 thì ký trước 31/10, trình duyệt đầu tư tháng 9–10, tức phải có báo giá trong tháng 8. Nếu ECV không có mốc ngân sách, áp lực kiểm toán hay dự án bắt buộc nào — bạn cần biết ngay, vì nó quyết định deal này là Q3 hay Q1 năm sau.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="wk">Xuyên suốt</div>
+    <div>
+      <h4>Hai artefact mới của cả bốn tuần</h4>
+      <ul class="todo">
+        <li><span class="deliv">Deliverable</span><strong>POR v1 — một trang</strong>: mốc · owner (RACI) · deadline · exit criteria từng mốc · giả định &amp; phụ thuộc · change control (trễ >7 ngày hoặc đổi KPI ⇒ phải tái phê duyệt).</li>
+        <li><span class="deliv">Nhịp</span><strong>SITREP</strong> khi vào giai đoạn tác chiến: BLUF on track / at risk / off track · plan vs actual · blockers · yêu cầu chi viện · next 24h.</li>
+        <li>File Google Sheets hiện tại là bản ghi <strong>quá khứ</strong>. POR là bản ghi <strong>tương lai</strong> — và đó chính là thứ deal này đang thiếu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stop">
+    <span class="tag">Tiêu chí dừng · bằng luật của chính Base</span>
+    <p>Không có EB Alignment ⇒ không lên B3. Nếu đến hết tháng 8 không có buổi nào với anh Tuân được xác nhận bằng lịch, dừng toàn bộ hoạt động B3 — không dựng thêm dashboard, không cấu hình thêm — và chuyển ECV sang nurture. Base đã bỏ 5 buổi, 7 người, gần 4 tháng. Tiếp tục cho không thêm nữa không làm tăng xác suất thắng; nó chỉ làm giảm giá trị cảm nhận của những gì bạn đã cho.</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="panel" id="p6" role="tabpanel">
+  <h2>Sáu câu cần trả lời trước khi chốt kế hoạch</h2>
+  <p class="lede">Kế hoạch bốn tuần dựng trên những gì file cho thấy. Sáu câu này là những chỗ file không nói, và mỗi câu có thể làm kế hoạch phải viết lại.</p>
+
+  <ul class="qs">
+    <li><div class="q">Ai là người ký?</div>
+      <p>Anh Tuân có toàn quyền quyết một khoản đầu tư quy mô này, hay còn HĐQT / công ty mẹ phía trên? Nếu còn cấp trên, toàn bộ phân tích phải dịch chuyển một tầng — và người cần vũ trang không phải Ms Thủy mà là chính anh Tuân.</p></li>
+    <li><div class="q">Đã có ai ở ECV nhắc đến ngân sách chưa — dù chỉ là một con số ướm?</div>
+      <p>Nếu suốt 5 buổi chưa ai nói về tiền, đó không phải deal đang chậm. Đó là deal chưa bắt đầu.</p></li>
+    <li><div class="q">Ai ở ECV có KPI cá nhân đẹp lên nếu đề án này chạy?</div>
+      <p>Playbook nói Champion chỉ xuất hiện khi họ trả lời được: <em>“Nếu tôi thúc đẩy việc triển khai giải pháp này, tôi có đạt KPI tốt hơn không?”</em> Hiện chưa ai ở ECV được hỏi câu đó. Đây là câu tìm ra Champion, và nó quan trọng hơn cả bốn câu còn lại.</p></li>
+    <li><div class="q">Buổi 27.06 kết thúc như thế nào?</div>
+      <p>Có ai nói “chúng tôi sẽ họp nội bộ rồi phản hồi” không, và Base đã follow-up mấy lần trong 42 ngày qua? Sheet ghi 0 hoạt động follow-up — tôi đang giả định là chưa ghi chứ không phải chưa làm.</p></li>
+    <li><div class="q">Yêu cầu tích hợp kế toán là nhu cầu thật hay tiêu chí chặn?</div>
+      <p>Nếu là nhu cầu vận hành thật: phải giải, và giải bằng ranh giới dữ liệu rõ ràng chứ không bằng một techmap. Nếu là tiêu chí dựng lên để chặn: phải hiểu lý do phía sau trước khi nghĩ đến việc nói không — và nói không chỉ an toàn khi đã có Champion và EB alignment, tức là chưa phải bây giờ.</p></li>
+    <li><div class="q">ECV có thật sự thấy đau không — hay anh Tuân thấy đau còn năm phòng ban thấy phiền?</div>
+      <p>Ghi chú buổi 2: <em>“các bộ phận có rất nhiều việc cần phải làm”</em>. Nếu người dùng cuối coi đây là việc thêm chứ không phải việc đỡ, thì kể cả ký được hợp đồng, triển khai cũng sẽ khó — và một phần trì hoãn hiện tại có thể là kháng cự thụ động từ dưới lên, chứ không phải do lãnh đạo bận.</p></li>
+  </ul>
+</section>
+
+<footer>
+  <span>Base.vn × ECV Corp · Review hành trình deal · bản 02 · 08.08.2026</span>
+  <span>Nguồn: sheet Hành trình / Điểm bất thường / Stakeholders · playbook Enterprise B2B Sales nội bộ</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('nav.tabs button');
+  var panels=document.querySelectorAll('section.panel');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+      panels.forEach(function(p){p.classList.remove('on')});
+      t.setAttribute('aria-selected','true');
+      document.getElementById(t.dataset.p).classList.add('on');
+      window.scrollTo({top:document.querySelector('nav.tabs').offsetTop-1,behavior:'smooth'});
+    });
+  });
+  var btn=document.getElementById('tgl'),root=document.documentElement;
+  btn.addEventListener('click',function(){
+    root.setAttribute('data-theme',root.getAttribute('data-theme')==='dark'?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
